@@ -20,7 +20,8 @@ public class UserController {
     public ResponseEntity<?> create(@RequestBody CreateUserReq createUserReq) {
         System.out.println(createUserReq);
         return ResponseEntity.ok(ApiResponse.ok(userService.register(createUserReq))); // 매개변수에 의해서 <>
-    }
+    } // 데이터베이스에 추가(생성) // return 이 결과
+    // ok 안에 들어가는 게 data // 프론트한테 응답 줄 때 데이터는 responseEntity.ok 안에 넣기
 
     @GetMapping
     public ResponseEntity<?> getUsers(@RequestParam int page, @RequestParam int rowCount) {
@@ -34,3 +35,8 @@ public class UserController {
         return ResponseEntity.ok(null);
     }
 }
+
+// 요청은 이 함수들이 호출되는 것
+// 요청한 대상은 클라이언트
+// 요청은 axios나 fetch 등등으로
+// 입출구

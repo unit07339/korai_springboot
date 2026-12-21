@@ -1,6 +1,9 @@
 package com.korai.study05.domain.posts.controller;
 
 import com.korai.study05.domain.posts.dto.CreatePostReq;
+import com.korai.study05.domain.posts.service.PostService;
+import com.korai.study05.global.response.ApiResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,12 +12,15 @@ import java.util.List;
 @CrossOrigin
 @RestController
 @RequestMapping("/api/posts")
+@RequiredArgsConstructor
 public class PostController {
+
+    private final PostService postService;
 
     @PostMapping
     public ResponseEntity<?> create(@RequestBody CreatePostReq createPostReq) {
         System.out.println(createPostReq);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(ApiResponse.ok(postService.register(createPostReq)));
     }
 
 //    @GetMapping

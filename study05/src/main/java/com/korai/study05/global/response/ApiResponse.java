@@ -18,7 +18,7 @@ public class ApiResponse<T> {
 
     public static <T> ApiResponse<T> ok(T b) {
         return new ApiResponse<>(true, "SUCCESS", "요청 성공", b);
-    }
+    } // 주소
 
     public static <T> ApiResponse<T> ok() {
         return new ApiResponse<>(true, "SUCCESS", "요청 성공", null);
