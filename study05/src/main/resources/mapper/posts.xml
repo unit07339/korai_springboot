@@ -9,6 +9,27 @@
     <insert id="insert" useGeneratedKeys="true" keyProperty="postId">
     insert into posts
     values(default, #{userId}, #{title}, #{content})
-
 </insert>
+
+<select id="findPosts" resultType="Post">
+    select
+        post_id,
+        user_id,
+        title,
+        content
+    from
+        posts
+    order by
+        post_id
+    limit #{size}
+    offset #{offset}
+</select>
+    <select id="countPosts" resultType="integer">
+        select
+            count(*)
+        from
+            posts
+</select>
+
+
 </mapper>

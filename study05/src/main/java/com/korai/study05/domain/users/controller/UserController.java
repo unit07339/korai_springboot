@@ -24,10 +24,11 @@ public class UserController {
     // ok 안에 들어가는 게 data // 프론트한테 응답 줄 때 데이터는 responseEntity.ok 안에 넣기
 
     @GetMapping
-    public ResponseEntity<?> getUsers(@RequestParam int page, @RequestParam int rowCount) {
+    public ResponseEntity<?> getUsers(@RequestParam int page, @RequestParam int size) {
         System.out.println("페이지번호: " + page);
-        System.out.println("row개수: " + rowCount);
-        return ResponseEntity.ok(ApiResponse.ok(List.of()));
+        System.out.println("row개수: " + size);
+
+        return ResponseEntity.ok(ApiResponse.ok(userService.getUsers(page, size)));
     }
 
     @GetMapping("/{id}")
