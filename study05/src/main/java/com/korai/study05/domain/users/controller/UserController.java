@@ -3,6 +3,7 @@ package com.korai.study05.domain.users.controller;
 import com.korai.study05.domain.users.dto.CreateUserReq;
 import com.korai.study05.domain.users.service.UserService;
 import com.korai.study05.global.response.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody CreateUserReq createUserReq) {
+    public ResponseEntity<?> create(@Valid @RequestBody CreateUserReq createUserReq) {
         System.out.println(createUserReq);
         return ResponseEntity.ok(ApiResponse.ok(userService.register(createUserReq))); // 매개변수에 의해서 <>
     } // 데이터베이스에 추가(생성) // return 이 결과
