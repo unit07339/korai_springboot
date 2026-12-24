@@ -4,7 +4,7 @@ spring:
       - optional:file:.env[.properties]
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/st08_api_study
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/st08_security_study
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
@@ -20,7 +20,7 @@ mybatis:
 
 logging:
   level:
-    com.korai.study05.domain.*.mapper: debug
+    com.korai.study06.domain.*.mapper: debug
 
 app:
   cors:
