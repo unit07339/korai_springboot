@@ -43,6 +43,13 @@
         VALUES (#{email}, #{nickname})
     </insert>
 
+    <update id="updateEmailVerified">
+        update users
+        set
+            email_verified = true
+        where
+            user_id = #{userId}
+    </update>
 
 
     <select id="findUserByNickname" resultMap="UserResultMap">

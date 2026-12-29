@@ -15,5 +15,6 @@ public class JwtProperties {
     private String secret;
     private Duration accessExpiration; // "15m" → Duration 자동 변환
     private Duration refreshExpiration;
+    private Duration emailVerifiedExpiration;
     private boolean cookieSecure;
 }

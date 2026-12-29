@@ -1,5 +1,6 @@
 package com.korai.study06.domain.user.service;
 
+import com.korai.study06.domain.mail.service.MailService;
 import com.korai.study06.domain.user.dto.SignupRequest;
 import com.korai.study06.domain.user.dto.TokenPair;
 import com.korai.study06.domain.user.entity.RefreshToken;
@@ -14,6 +15,8 @@ import com.korai.study06.global.exception.BusinessException;
 import com.korai.study06.global.exception.ErrorCode;
 import com.korai.study06.global.util.jwt.JwtProperties;
 import com.korai.study06.global.util.jwt.JwtProvider;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -34,6 +37,19 @@ public class AuthenticationService {
     private final RefreshTokenMapper refreshTokenMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;
+    private final MailService mailService;
+
+    public void emailVerified(String token) {
+        try {
+            Claims claims = jwtProvider.parse(token, "email_verified");
+            int userId = Integer.parseInt(claims.getSubject());
+            userMapper.updateEmailVerified(userId);
+
+        } catch (JwtException e) {
+            throw new BusinessException(ErrorCode.JWT_ERROR);
+        }
+
+    }
 
     //insert update delete 하면 무조건 앞에 @Transational 붙임
     @Transactional(rollbackFor = Exception.class) // transaction 하나의 작업 단위
@@ -42,12 +58,17 @@ public class AuthenticationService {
         if (foundUser != null) {
             throw new BusinessException(ErrorCode.NICKNAME_DUPLICATE);
         }
+
+
+
         User newUser = signupRequest.toUser();
         userMapper.insert(newUser);
         UserCredentials userCredentials = signupRequest.toUserCredentials(newUser.getUserId(), passwordEncoder);
         userCredentialsMapper.insert(userCredentials);
         UserRoles userRoles = UserRoles.builder().userId(newUser.getUserId()).roleId(2).build(); // 하드코딩이지만 이정도는 괜찮음
         userRolesMapper.insert(userRoles);
+
+        mailService.sendSignupEmailVerified(newUser.getEmail(), newUser.getUserId());
     } // 회원가입
 
     @Transactional(rollbackFor = Exception.class)
@@ -60,8 +81,12 @@ public class AuthenticationService {
         if (!passwordEncoder.matches(password, foundUser.getUserCredentials().getPasswordHash())) {
             throw new BusinessException(ErrorCode.UNAUTHENTICATED);
         }
-        return issueTokens(foundUser);
 
+        if (!foundUser.isEmailVerified()) {
+            throw new BusinessException(ErrorCode.UNAUTHENTICATED_EMAIL);
+        }
+
+        return issueTokens(foundUser);
     }
 
 
@@ -87,6 +112,5 @@ public class AuthenticationService {
         } catch (NoSuchAlgorithmException e) {
             throw new RuntimeException(e);
         }
-
     }
 }
