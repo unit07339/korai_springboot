@@ -8,7 +8,7 @@
     <resultMap id="UserResultMap" type="User">
         <id property="userId" column="user_id" /> <!-- id 는 primary key 나머지는 그냥 -->
         <result property="email" column="email" />
-        <result property="emailVerified" column="emailVerified" />
+        <result property="emailVerified" column="email_verified" />
         <result property="nickname" column="nickname" />
         <result property="status" column="status" />
         <result property="createdAt" column="createdAt" />

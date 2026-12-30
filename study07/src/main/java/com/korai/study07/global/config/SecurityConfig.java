@@ -1,6 +1,6 @@
 package com.korai.study07.global.config;
 
-//import com.korai.study07.global.util.jwt.JwtProperties;
+import com.korai.study07.global.util.jwt.JwtProperties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -21,7 +21,7 @@ import java.util.List;
 
 @Configuration
 @EnableWebSecurity
-//@EnableConfigurationProperties(JwtProperties.class)
+@EnableConfigurationProperties(JwtProperties.class)
 public class SecurityConfig {
 
     @Value("${app.cors.allowed-origins}")

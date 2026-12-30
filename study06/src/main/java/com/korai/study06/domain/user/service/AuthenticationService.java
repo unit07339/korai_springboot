@@ -77,7 +77,7 @@ public class AuthenticationService {
         if (foundUser == null) {
             throw new BusinessException(ErrorCode.UNAUTHENTICATED);
         }
-        // 로그인 시도한 비밀번호 = 1q2w3e4r!, DB에 저장된 비밀버호 = dkadls3kdjalkj3lkj4lkd3jfl3skjdf
+        // 로그인 시도한 비밀번호 = 1q2w3e4r!, DB에 저장된 비밀번호 = dkadls3kdjalkj3lkj4lkd3jfl3skjdf
         if (!passwordEncoder.matches(password, foundUser.getUserCredentials().getPasswordHash())) {
             throw new BusinessException(ErrorCode.UNAUTHENTICATED);
         }
@@ -111,6 +111,6 @@ public class AuthenticationService {
             return HexFormat.of().formatHex(digest);
         } catch (NoSuchAlgorithmException e) {
             throw new RuntimeException(e);
-        }
+        } //refreshToken -> DB
     }
 }

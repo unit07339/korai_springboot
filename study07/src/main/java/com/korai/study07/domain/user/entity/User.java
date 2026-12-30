@@ -22,6 +22,7 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-//    private UserCredentials userCredentials;
-//    private List<UserRoles> userRoles; // 여러개를 가질 수 있기 때문에 (admin, user 권한을 가질 수 있기 때문에 )
+    private UserCredentials userCredentials;
+    private List<UserRoles> userRoles;
+
 }
