@@ -11,8 +11,8 @@
         <result property="emailVerified" column="email_verified" />
         <result property="nickname" column="nickname" />
         <result property="status" column="status" />
-        <result property="createdAt" column="createdAt" />
-        <result property="updatedAt" column="updatedAt" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
         <association property="userCredentials" resultMap="UserCredentialResultMap" notNullColumn="password_hash" />
         <collection property="userRoles" resultMap="UserRolesResultMap" notNullColumn="role_id" />
         <!-- 여러개여서 collection 1대다 관계 -->

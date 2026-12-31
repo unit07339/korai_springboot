@@ -39,3 +39,19 @@ public class SwaggerConfig {
                 .components(components);
     }
 }
+
+
+
+
+//String jwtSchemeName = "bearerAuth";            // 인증 방식의 이름표
+//
+//securityRequirement.addList(jwtSchemeName);     // API들에 이 인증을 쓴다고 표시
+//
+//securityScheme.name(jwtSchemeName)
+//    .type(SecurityScheme.Type.HTTP)             // HTTP 인증 방식
+//    .scheme("bearer")                           // "Bearer "를 자동으로 붙여줌
+//    .bearerFormat("JWT");                       // 토큰 종류는 JWT
+//
+//components.addSecuritySchemes(jwtSchemeName, securityScheme); // 이름표로 등록
+//info.title(...).description(...).version(...);  // 문서 제목, 설명, 버전
+//return new OpenAPI()...;                        // 전부 합쳐서 완성

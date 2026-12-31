@@ -82,3 +82,24 @@ public class SecurityConfig {
 
 // bean은 IoC 컨테이너 안에서 생성된 객체 (인스턴스임, 인스턴스는 실존하는 것)
 // IoC 제어의 역전, DI 의존성 주입(객체 간의 조립, @RequiredArgsconstructor 붙이고 private final PasswordEncoder~ 를 사용하는 것 = 의존성 주입)
+
+
+
+
+//// 누구나 통과
+//.requestMatchers("/.well-known/**").permitAll()
+//.requestMatchers("/error/**").permitAll()
+//.requestMatchers("/error").permitAll()
+//
+//// 나머지는 전부 인증 필요 (원래 있던 줄)
+//.anyRequest().authenticated()
+
+
+//// 내가 만든 필터를 시큐리티 기본 로그인 필터보다 앞에 세움
+//.addFilterBefore(new JwtAuthenticationFilter(jwtProvider),
+//UsernamePasswordAuthenticationFilter.class)
+//
+//// 인증이 안 된 요청은 이 담당자에게 보냄
+//        .exceptionHandling(exception ->
+//        exception.authenticationEntryPoint(jwtAuthenticationEntryPoint));
+

@@ -14,5 +14,12 @@ public class UserController {
     public ResponseEntity<ApiResponse<?>> getUser(@PathVariable int userId) {
         return ResponseEntity.ok(ApiResponse.ok("정상응답!!"));
     }
-
 }
+
+
+
+
+
+//@GetMapping("/{userId}")               // GET /api/users/1
+//getUser(@PathVariable int userId)      // 주소의 1을 userId에 넣음
+//return ResponseEntity.ok(ApiResponse.ok("정상응답!!"));

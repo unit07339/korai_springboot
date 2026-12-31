@@ -51,15 +51,15 @@ public class JwtProvider {
                 .compact();
     }
 
-//    /** 서명, 만료 시간, 토큰 종류를 검증한다. 하나라도 틀리면 JwtException 발생 */
-//    public Claims parse(String token, String expectedType) {
-//        return Jwts.parser()
-//                .verifyWith(key)
-//                .require("type", expectedType)
-//                .build() // 여기를 기점으로 다름
-//                .parseSignedClaims(token)
-//                .getPayload();
-//    }
+    /** 서명, 만료 시간, 토큰 종류를 검증한다. 하나라도 틀리면 JwtException 발생 */
+    public Claims parse(String token, String expectedType) {
+        return Jwts.parser()
+                .verifyWith(key)
+                .require("type", expectedType)
+                .build() // 여기를 기점으로 다름
+                .parseSignedClaims(token)
+                .getPayload();
+    }
 
 
 
